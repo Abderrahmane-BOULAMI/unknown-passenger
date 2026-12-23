@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+web/node_modules/
+web/bundle.json
+web/par.mjs
+models/quick/
+models/stage*
+results/quick.json

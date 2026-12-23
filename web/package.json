@@ -1,0 +1,1 @@
+{"name":"unknown-passenger-web","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@fontsource/barlow":"5.2.8","@fontsource/barlow-condensed":"5.2.8","@mujoco/mujoco":"4.2.0","esbuild":"0.25.9","three":"0.180.0"}}

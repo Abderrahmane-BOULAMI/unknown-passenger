@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unknown passenger</title>
+<meta name="description" content="A humanoid robot keeps its balance while carrying a passenger whose weight it was never told. Push it.">
+<style>
+__FONTS__
+:root{--ink:#12171b;--soft:#55616a;--line:#ccd5da;--bg:#e6ebee;--card:#f3f6f7;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.num,button,figcaption,th{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(70% 60% at 62% 46%,#f7f9fa,#e6ebee 75%)}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-6px}#stage:active{cursor:grabbing}
+.word{position:absolute;left:clamp(20px,4.4vw,72px);top:clamp(26px,6.5vh,72px);width:min(27em,40vw);pointer-events:none}
+h1{font-weight:700;font-size:clamp(54px,8.2vw,124px);line-height:.84;letter-spacing:-.025em;margin:0 0 22px}
+.word p{font-size:clamp(17px,1.35vw,21px);line-height:1.42;margin:0;max-width:27em}
+.panel{position:absolute;left:clamp(20px,4.4vw,72px);bottom:clamp(20px,4.5vh,44px);right:clamp(20px,4.4vw,72px);display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;pointer-events:none}
+.panel>*{pointer-events:auto}.ctl>span{display:block;font-size:15px;color:var(--soft);margin-bottom:8px}
+#plates{display:flex;align-items:center;gap:7px;height:72px}
+#plates button{width:var(--s);height:var(--s);border-radius:50%;border:0;background:radial-gradient(circle,var(--bg) 0 13%,transparent 14%),radial-gradient(circle,transparent 0 62%,rgba(0,0,0,.13) 63% 66%,transparent 67%),var(--p);box-shadow:0 0 0 1.5px rgba(18,23,27,.28),0 6px 14px -6px rgba(18,23,27,.5);cursor:pointer;position:relative;padding:0;transition:transform .15s}
+#plates button b{position:absolute;left:0;right:0;top:100%;margin-top:5px;font-size:16px;font-weight:600;color:var(--ink)}#plates button:hover{transform:translateY(-3px)}
+#plates button[aria-checked=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.modes{display:flex}.modes button,.mini button{font-size:18px;font-weight:600;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);padding:9px 15px;cursor:pointer;margin-left:-1.5px}
+.modes button[aria-pressed=true],.mini button[aria-pressed=true]{background:var(--ink);color:#fff}.mini{display:flex;gap:8px}.mini button{margin:0;border-color:var(--line)}
+:focus-visible{outline:3px solid #d3202c;outline-offset:3px}
+.scale{position:absolute;right:clamp(20px,4.4vw,72px);top:clamp(26px,6.5vh,72px);text-align:right;pointer-events:none}
+.scale span{display:block;font-size:16px;color:var(--soft)}.scale .num{font-size:clamp(46px,5.6vw,84px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#said{margin-top:14px;font-weight:600;font-size:20px;min-height:1.5em;color:var(--ink)}
+#hint{position:absolute;left:62%;bottom:23%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 15px;font-size:17px;transition:opacity .4s;pointer-events:none}#hint.off{opacity:0}
+#load{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);font-size:18px;color:var(--soft);max-width:20em;text-align:center}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.4vw,72px)}section{padding:104px 0 0}
+h2{font-weight:700;font-size:clamp(36px,4.6vw,62px);line-height:.95;letter-spacing:-.018em;margin:0 0 20px;max-width:16em;text-wrap:balance}
+p{max-width:64ch;margin:0 0 1em}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:center}
+#polars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:34px}figure{margin:0}figcaption{font-weight:600;font-size:22px;text-align:center;margin-top:6px}
+svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:500 15px Barlow,sans-serif;fill:var(--soft)}
+#platekey{list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;padding:0;margin:26px 0 0;font-size:16px}#platekey li{display:flex;align-items:center;gap:8px}#platekey i{width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:4px;width:100%;min-width:720px;margin-top:26px}th{font-weight:600;font-size:20px;text-align:left;padding:6px 10px;line-height:1.1}thead th{text-align:center;vertical-align:bottom}td{text-align:center;font:600 24px "Barlow Condensed",sans-serif;padding:13px 6px}
+#tip{position:fixed;z-index:9;background:var(--ink);color:#fff;font-size:15px;padding:6px 10px;pointer-events:none;opacity:0;max-width:300px;line-height:1.35}
+ul{max-width:66ch;padding-left:1.1em;margin:0}li{margin-bottom:.55em}footer{margin:110px 0 0;padding:28px 0 60px;border-top:2px solid var(--ink);font-size:16px;color:var(--soft)}a{color:inherit;text-underline-offset:3px}
+@media(max-width:900px){.word{width:auto;right:20px;top:20px}h1{font-size:clamp(52px,16vw,84px);margin-bottom:10px}.word p{font-size:16px;max-width:none;line-height:1.35}.scale{top:226px;right:20px}.scale .num{font-size:40px}.scale span{font-size:14px;display:block;max-width:112px;margin-left:auto;line-height:1.25}#said{font-size:17px}.panel{gap:14px;bottom:14px}#hint{left:50%;bottom:44%;white-space:nowrap}#load{left:50%}.ctl>span{display:none}#plates{height:56px;transform:scale(.8);transform-origin:left bottom;margin-bottom:8px}.modes button,.mini button{font-size:16px;padding:8px 10px}.two{grid-template-columns:1fr;gap:26px}#polars{grid-template-columns:1fr 1fr}section{padding-top:72px}svg text{font-size:19px}#polars svg text{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="hero">
+<canvas id="stage" tabindex="0" role="application" aria-label="Live robot simulation. Arrow keys push the robot; hold shift to push harder."></canvas>
+<div class="word"><h1>Unknown passenger</h1><p>This robot carries someone. Nobody told it how heavy they are, or that they fidget. Drag on the floor to push it. The coloured shape is how hard it can be pushed before it falls.</p></div>
+<div class="scale" aria-live="off"><span>the robot feels a passenger of</span><div class="num" id="guess">feeling…</div><div id="said" role="status"></div></div>
+<div id="hint">Drag here to push</div><div id="load">Waking the robot up…</div>
+<div class="panel"><div class="ctl"><span>Passenger, in kilograms</span><div id="plates" role="radiogroup" aria-label="Passenger weight"></div></div>
+<div class="ctl"><span>Who is in charge of balance</span><div class="modes"><button data-mode="pose" aria-pressed="false">Holds its pose</button><button data-mode="lqr" aria-pressed="false">Classical</button><button data-mode="student" aria-pressed="true">Learned</button></div></div>
+<div class="mini"><button id="slow" aria-pressed="false">Slow motion</button><button id="turn">Turn around</button></div></div>
+</div>
+<main>
+<section><h2>How hard can you push it?</h2><p data-t="push"></p><div id="polars"></div><ul id="platekey"></ul><p style="margin-top:22px;font-size:16px;color:var(--soft)">Each line is the push, lasting 0.2 seconds, that half of the robots survive, in 16 directions. Rings are 100 newtons apart. The arrow is the front of the robot.</p></section>
+<section class="two"><div><h2>It weighs its passenger without a scale</h2><p data-t="scale"></p></div><div id="weigh"></div></section>
+<section><h2>Then life gets harder</h2><p data-t="exam"></p><div class="scroll" id="exam"></div></section>
+<section class="two"><div><h2>A teacher who sees everything, a student who feels</h2></div><div><p data-t="learn1"></p><p data-t="learn2"></p></div></section>
+<section class="two"><div><h2>What this is not</h2></div><ul><li data-t="limit1"></li><li data-t="limit2"></li><li data-t="limit3"></li><li data-t="limit4"></li></ul></section>
+<footer>The robot above is simulated live in your browser by MuJoCo, with the network trained in this project. Robot model: Unitree G1, from MuJoCo Menagerie, BSD 3-Clause. Code and results: <a href="__REPO__">__REPO__</a></footer>
+</main><div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">__DATA__</script><script id="wasm" type="text/plain">__WASM__</script>
+<script type="module">__JS__</script></body></html>
